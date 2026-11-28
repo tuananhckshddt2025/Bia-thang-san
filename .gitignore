@@ -22,3 +22,11 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+/biathangsan_backup
+/biathangsan_backup-*
+# Local database files
+/biathangsan
+/biathangsan_backup
+/database/database.sqlite
+*.sqlite
+*.sqlite3
