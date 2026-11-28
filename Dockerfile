@@ -1,4 +1,5 @@
-﻿# Stage 1: Build frontend assets
+﻿
+# Stage 1: Build frontend assets
 FROM node:22-alpine AS frontend
 
 WORKDIR /app
@@ -13,7 +14,7 @@ RUN npm run build
 # Stage 2: Laravel application
 FROM php:8.2-apache
 
-# Install PHP dependencies
+# Install system dependencies and PHP extensions
 RUN apt-get update && apt-get install -y \
     git \
     unzip \
@@ -23,9 +24,11 @@ RUN apt-get update && apt-get install -y \
     libjpeg62-turbo-dev \
     libfreetype6-dev \
     libonig-dev \
+    libsqlite3-dev \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
     && docker-php-ext-install -j$(nproc) \
         pdo_mysql \
+        pdo_sqlite \
         mbstring \
         bcmath \
         exif \
@@ -56,7 +59,7 @@ RUN printf '<Directory /var/www/html/public>\n\
 
 WORKDIR /var/www/html
 
-# Copy Laravel source code
+# Copy Laravel source code (includes database/demo.db)
 COPY . .
 
 # Install production dependencies
@@ -70,14 +73,17 @@ RUN composer install \
 # Copy built frontend assets
 COPY --from=frontend /app/public/build ./public/build
 
-# Set Laravel permissions
+# Set Laravel and SQLite permissions
 RUN mkdir -p \
     storage/framework/cache \
     storage/framework/sessions \
     storage/framework/views \
     bootstrap/cache \
     && chown -R www-data:www-data storage bootstrap/cache \
-    && chmod -R ug+rwx storage bootstrap/cache
+    && chmod -R ug+rwx storage bootstrap/cache \
+    && chown www-data:www-data database database/demo.db \
+    && chmod 775 database \
+    && chmod 664 database/demo.db
 
 EXPOSE 10000
 
