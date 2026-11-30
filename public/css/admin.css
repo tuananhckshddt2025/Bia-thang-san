@@ -1,0 +1,1490 @@
+/* ========================================
+   BIA THANG SAN - ADMIN DASHBOARD 3.0
+======================================== */
+
+.admin-body {
+    --admin-navy: #061d30;
+    --admin-gold: #f5be39;
+    --admin-bg: #f1f5f9;
+    --admin-text: #172c3c;
+    --admin-muted: #64748b;
+    --admin-border: #e2e8f0;
+    --sidebar-width: 260px;
+
+    margin: 0;
+    background: var(--admin-bg);
+    color: var(--admin-text);
+    font-family: 'Be Vietnam Pro', Arial, sans-serif;
+    font-size: 14px;
+}
+
+/* ================= SIDEBAR ================= */
+
+.admin-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: var(--sidebar-width);
+    background: var(--admin-navy);
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    padding: 25px 16px;
+    z-index: 1100;
+    overflow-y: auto;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    padding: 0 4px 25px;
+    border-bottom: 1px solid #284253;
+}
+
+.sidebar-brand img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    border-radius: 50%;
+    background: #ffffff;
+    flex-shrink: 0;
+}
+
+.sidebar-brand strong {
+    display: block;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.sidebar-brand small {
+    display: block;
+    color: var(--admin-gold);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.sidebar-label {
+    color: #8ba2b4;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin: 27px 12px 12px;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+}
+
+.sidebar-menu a,
+.sidebar-logout {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    color: #cbd5e1;
+    text-decoration: none;
+    background: transparent;
+    padding: 12px 14px;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.menu-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    font-size: 21px;
+    flex-shrink: 0;
+}
+
+.sidebar-menu a:hover,
+.sidebar-logout:hover {
+    color: var(--admin-gold);
+    background: #15374e;
+}
+
+.sidebar-menu a.active {
+    background: #203e55;
+    color: var(--admin-gold);
+    font-weight: 700;
+    box-shadow: inset 3px 0 var(--admin-gold);
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 30px 10px 0;
+    font-size: 11px;
+    color: #b7c8d5;
+}
+
+.sidebar-bottom small {
+    display: block;
+    margin-top: 6px;
+    color: #8197a8;
+}
+
+.online-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #22c55e;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+/* ================= MAIN AREA ================= */
+
+.admin-main {
+    margin-left: var(--sidebar-width);
+    min-height: 100vh;
+    min-width: 0;
+}
+
+.admin-topbar {
+    background: #ffffff;
+    padding: 16px 30px;
+    border-bottom: 1px solid var(--admin-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.topbar-left,
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.topbar-left strong,
+.admin-profile strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.topbar-left small,
+.admin-profile small {
+    display: block;
+    color: var(--admin-muted);
+    font-size: 11px;
+}
+
+.admin-avatar {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--admin-navy);
+    color: var(--admin-gold);
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.admin-content {
+    max-width: 1700px;
+    padding: 28px;
+    margin: 0 auto;
+}
+
+.admin-section {
+    margin-bottom: 28px;
+    scroll-margin-top: 95px;
+}
+
+.admin-eyebrow {
+    color: #997017;
+    font-size: 10px;
+    letter-spacing: 1.8px;
+    font-weight: 800;
+}
+
+.page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.page-heading h1 {
+    margin: 5px 0;
+    font-size: 29px;
+    line-height: 1.4;
+    font-weight: 800;
+    color: var(--admin-navy);
+}
+
+.page-heading p,
+.card-heading p {
+    margin: 5px 0 0;
+    color: var(--admin-muted);
+    font-size: 13px;
+}
+
+/* ================= BUTTONS ================= */
+
+.admin-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px;
+    gap: 7px;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+}
+
+.admin-btn.gold {
+    background: var(--admin-gold);
+    color: var(--admin-navy);
+}
+
+.admin-btn.gold:hover {
+    background: #ffd66c;
+}
+
+.admin-btn.primary {
+    background: var(--admin-navy);
+    color: #ffffff;
+}
+
+.admin-btn.primary:hover {
+    background: #16445e;
+}
+
+.admin-btn.light {
+    background: #ffffff;
+    color: var(--admin-text);
+    border: 1px solid var(--admin-border);
+}
+
+.admin-btn.light:hover {
+    background: #eaf0f5;
+}
+
+/* ================= GENERAL CARDS ================= */
+
+.admin-card {
+    background: #ffffff;
+    border: 1px solid var(--admin-border);
+    border-radius: 14px;
+    padding: 24px;
+    min-width: 0;
+    box-shadow: 0 3px 12px rgba(6, 29, 48, 0.04);
+}
+
+.card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.card-heading h2 {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--admin-navy);
+    margin: 0;
+}
+
+/* ================= DATE FILTER ================= */
+
+.date-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 20px;
+    margin-bottom: 24px;
+}
+
+.date-toolbar input {
+    background: #ffffff;
+    width: auto;
+    min-width: 160px;
+}
+
+/* ================= STATISTICS ================= */
+
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.metric-card {
+    background: #ffffff;
+    border: 1px solid var(--admin-border);
+    border-top: 3px solid var(--metric-color);
+    border-radius: 13px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    box-shadow: 0 4px 12px rgba(6, 29, 48, 0.04);
+}
+
+.metric-card.blue {
+    --metric-color: #2563eb;
+    --metric-bg: #dbeafe;
+}
+
+.metric-card.orange {
+    --metric-color: #b77917;
+    --metric-bg: #fef3c7;
+}
+
+.metric-card.green {
+    --metric-color: #15803d;
+    --metric-bg: #dcfce7;
+}
+
+.metric-card.purple {
+    --metric-color: #7c3aed;
+    --metric-bg: #ede9fe;
+}
+
+.metric-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    margin-bottom: 5px;
+    border-radius: 11px;
+    font-size: 24px;
+    font-weight: 700;
+    background: var(--metric-bg);
+    color: var(--metric-color);
+}
+
+.metric-card > span {
+    color: var(--admin-muted);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.metric-card > strong {
+    color: var(--metric-color);
+    font-size: clamp(19px, 1.7vw, 28px);
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.metric-card > small {
+    color: var(--admin-muted);
+    font-size: 11px;
+}
+
+/* ================= DASHBOARD GRID ================= */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 20px;
+}
+
+/* ================= REVENUE CHART ================= */
+
+.chart-scroll {
+    overflow-x: auto;
+}
+
+.revenue-chart {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    align-items: end;
+    gap: 10px;
+    min-width: 480px;
+    padding: 20px 0 5px;
+}
+
+.chart-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.chart-value {
+    font-size: 10px;
+    color: #334155;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.chart-track {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    width: 100%;
+    height: 155px;
+    border-bottom: 1px solid #cbd5e1;
+
+    background: repeating-linear-gradient(
+        to top,
+        transparent 0,
+        transparent 30px,
+        #edf2f7 30px,
+        #edf2f7 31px
+    );
+}
+
+.chart-bar {
+    width: 70%;
+    max-width: 45px;
+    background: linear-gradient(
+        to top,
+        #0f766e,
+        #34d399
+    );
+    border-radius: 6px 6px 0 0;
+    transition: height 0.4s;
+}
+
+.chart-column:last-child .chart-bar {
+    background: linear-gradient(
+        to top,
+        #c58d15,
+        #f5be39
+    );
+}
+
+.chart-date {
+    font-size: 11px;
+    color: var(--admin-muted);
+}
+
+.revenue-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-top: 1px solid var(--admin-border);
+    padding-top: 18px;
+    margin-top: 20px;
+}
+
+.revenue-total span {
+    color: var(--admin-muted);
+    font-size: 12px;
+}
+
+.revenue-total strong {
+    font-size: 21px;
+    color: #15803d;
+}
+
+/* ================= OCCUPANCY ================= */
+
+.occupancy-item {
+    margin: 22px 0;
+}
+
+.occupancy-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.occupancy-label strong {
+    font-size: 13px;
+}
+
+.occupancy-label span {
+    color: #0f766e;
+    font-weight: 700;
+}
+
+.progress-track {
+    width: 100%;
+    height: 9px;
+    border-radius: 20px;
+    background: #e8edf2;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(
+        90deg,
+        #0f766e,
+        #22c55e
+    );
+}
+
+.occupancy-item small {
+    display: block;
+    color: var(--admin-muted);
+    margin-top: 6px;
+    font-size: 11px;
+}
+
+.unpaid-box {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: #fff8e7;
+    border: 1px solid #f4df9b;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 25px;
+}
+
+.unpaid-box span {
+    color: #92400e;
+    font-size: 12px;
+}
+
+.unpaid-box strong {
+    color: #b45309;
+    font-size: 22px;
+}
+
+/* ================= SCHEDULE ================= */
+
+.admin-schedule .table-wrapper {
+    max-height: 750px;
+    overflow: auto;
+    border-radius: 8px;
+    border: 1px solid var(--admin-border);
+}
+
+.admin-schedule th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--admin-navy);
+    color: #ffffff;
+}
+
+.admin-schedule td {
+    padding: 12px 16px;
+    font-weight: 500;
+}
+
+.admin-schedule td:first-child {
+    background: #f8fafc;
+    font-weight: 600;
+}
+
+.admin-body .slot-free {
+    background: #ecfdf5;
+    color: #166534;
+}
+
+.admin-body .slot-confirmed {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.admin-body .slot-pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.admin-body .slot-blocked {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* ================= BOOKING FORM ================= */
+
+.admin-booking-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 28px;
+    align-items: start;
+}
+
+.booking-guide {
+    padding: 26px;
+    background: linear-gradient(
+        135deg,
+        var(--admin-navy),
+        #17445c
+    );
+    color: #dbe5ec;
+    border-radius: 12px;
+}
+
+.booking-guide img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: #ffffff;
+    object-fit: contain;
+}
+
+.booking-guide h3 {
+    font-size: 21px;
+    color: var(--admin-gold);
+}
+
+.booking-guide hr {
+    border: none;
+    border-top: 1px solid #365569;
+    margin: 20px 0;
+}
+
+.booking-guide small {
+    color: #cbd5e1;
+    font-size: 12px;
+}
+
+.admin-booking-form {
+    min-width: 0;
+}
+
+.admin-booking-form .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.admin-booking-form .price {
+    background: #ecfdf5;
+    padding: 16px;
+    border-radius: 8px;
+    font-size: 23px;
+}
+
+.admin-booking-form button[type="submit"] {
+    width: 100%;
+    padding: 13px;
+    background: var(--admin-gold);
+    color: var(--admin-navy);
+    font-weight: 700;
+}
+
+.admin-body input,
+.admin-body select,
+.admin-body textarea {
+    font-size: 13px;
+    min-width: 0;
+}
+
+/* ================= CUSTOMER FILTERS ================= */
+
+.customer-filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 22px;
+    padding: 18px;
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+.customer-filters label {
+    margin-top: 0;
+    font-size: 12px;
+}
+
+.record-count {
+    color: var(--admin-muted);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* ================= CUSTOMER TABLE ================= */
+
+.customer-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.customer-table th {
+    background: var(--admin-navy);
+    color: #ffffff;
+    text-align: left;
+    font-size: 11px;
+    text-transform: uppercase;
+    padding: 14px 12px;
+}
+
+.customer-table td {
+    font-size: 12px;
+    text-align: left;
+    padding: 15px 12px;
+    vertical-align: middle;
+}
+
+.customer-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.customer-name {
+    font-weight: 700;
+    color: var(--admin-navy);
+}
+
+.customer-table small {
+    color: var(--admin-muted);
+    font-size: 11px;
+}
+
+.table-time {
+    display: block;
+    margin-top: 4px;
+}
+
+.money-text {
+    color: #15803d;
+    font-weight: 700;
+}
+
+.note-cell {
+    min-width: 120px;
+    max-width: 200px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+/* ================= STATUS TAGS ================= */
+
+.status-tag {
+    display: inline-block;
+    padding: 6px 10px;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+.status-tag.pending,
+.status-tag.unpaid {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status-tag.confirmed {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.status-tag.paid {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-tag.cancelled {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.status-tag.blocked {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* ================= TABLE ACTIONS ================= */
+
+.table-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 150px;
+}
+
+.table-actions button {
+    padding: 6px 9px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    border: 0;
+}
+
+.action-confirm {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.action-confirm:hover {
+    background: #1d4ed8;
+}
+
+.action-paid {
+    background: #15803d;
+    color: #ffffff;
+}
+
+.action-paid:hover {
+    background: #166534;
+}
+
+.action-cancel {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.action-cancel:hover {
+    background: #fecaca;
+}
+
+.action-neutral {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.action-neutral:hover {
+    background: #cbd5e1;
+}
+
+.customer-table .empty-state {
+    text-align: center;
+    padding: 35px;
+    color: var(--admin-muted);
+}
+
+.admin-body [hidden] {
+    display: none !important;
+}
+
+/* ================= COURT SETTINGS ================= */
+
+.admin-court-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.court-setting-card {
+    padding: 0;
+    overflow: hidden;
+}
+
+.setting-court-image {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    display: block;
+    background: #e2e8f0;
+}
+
+.setting-court-content {
+    padding: 20px;
+}
+
+.setting-court-content h3 {
+    margin: 5px 0 15px;
+    color: var(--admin-navy);
+}
+
+.setting-court-content button {
+    margin-top: 20px;
+    width: 100%;
+}
+
+/* ================= FOOTER ================= */
+
+.admin-footer {
+    text-align: center;
+    color: var(--admin-muted);
+    padding: 25px;
+    font-size: 12px;
+}
+
+/* ================= MOBILE MENU ================= */
+
+.menu-toggle {
+    display: none;
+    background: var(--admin-navy);
+    color: #ffffff;
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-size: 18px;
+}
+
+.sidebar-overlay {
+    display: none;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1300px) {
+
+    .admin-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 1100px) {
+
+    .admin-sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+    }
+
+    .admin-sidebar.show {
+        transform: translateX(0);
+    }
+
+    .admin-main {
+        margin-left: 0;
+    }
+
+    .menu-toggle {
+        display: inline-block;
+    }
+
+    .sidebar-overlay.show {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+        z-index: 1050;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .admin-content {
+        padding: 15px;
+    }
+
+    .admin-topbar {
+        padding: 13px 15px;
+    }
+
+    .admin-profile small {
+        display: none;
+    }
+
+    .admin-avatar {
+        width: 35px;
+        height: 35px;
+    }
+
+    .page-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .page-heading h1 {
+        font-size: 23px;
+    }
+
+    .admin-stats {
+        gap: 10px;
+    }
+
+    .metric-card {
+        padding: 14px;
+    }
+
+    .metric-card > strong {
+        font-size: 18px;
+    }
+
+    .metric-card > span {
+        font-size: 11px;
+    }
+
+    .admin-card {
+        padding: 16px;
+    }
+
+    .card-heading {
+        flex-wrap: wrap;
+    }
+
+    .admin-booking-layout,
+    .admin-court-grid,
+    .customer-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-booking-form .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .court-setting-card {
+        padding: 0;
+    }
+
+    .setting-court-image {
+        height: 200px;
+    }
+
+    .date-toolbar {
+        gap: 8px;
+    }
+
+    .date-toolbar .admin-btn {
+        font-size: 11px;
+        padding: 9px 10px;
+    }
+}
+
+/* Hạn chế chuyển động nếu người dùng yêu cầu */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .admin-body *,
+    .admin-body *::before,
+    .admin-body *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
+
+
+/* ==========================================
+   BIA THANG SAN - ADMIN RESPONSIVE 4.0
+========================================== */
+
+.admin-main,
+.admin-content,
+.admin-section {
+    min-width: 0;
+}
+
+.admin-stats > *,
+.dashboard-grid > *,
+.admin-booking-layout > *,
+.admin-court-grid > * {
+    min-width: 0;
+}
+
+.admin-body .table-wrapper {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+/* ===== MÁY TÍNH BẢNG ===== */
+
+@media screen and (max-width: 1100px) {
+
+    .admin-sidebar {
+        width: 270px;
+        max-width: 86vw;
+
+        transform: translateX(-100%);
+        visibility: hidden;
+
+        transition:
+            transform 0.25s ease,
+            visibility 0.25s ease;
+
+        padding-bottom:
+            calc(25px + env(safe-area-inset-bottom));
+    }
+
+    .admin-sidebar.show {
+        transform: translateX(0);
+        visibility: visible;
+    }
+
+    .admin-main {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .admin-content {
+        padding: 22px;
+    }
+
+    .admin-topbar {
+        padding: 14px 22px;
+    }
+
+    .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .admin-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .metric-card > strong {
+        font-size: 26px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-booking-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-court-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .customer-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .customer-filters > div:first-child {
+        grid-column: 1 / -1;
+    }
+
+    .customer-table {
+        min-width: 950px;
+    }
+
+    .admin-schedule table {
+        min-width: 560px;
+    }
+
+    .table-actions button {
+        min-height: 44px;
+        font-size: 12px;
+        padding: 8px 12px;
+    }
+}
+
+/* ===== ĐIỆN THOẠI ===== */
+
+@media screen and (max-width: 600px) {
+
+    .admin-body {
+        font-size: 13px;
+    }
+
+    .admin-content {
+        padding: 12px;
+    }
+
+    .admin-topbar {
+        padding: 10px 12px;
+        gap: 8px;
+    }
+
+    .topbar-left,
+    .admin-profile {
+        gap: 8px;
+        min-width: 0;
+    }
+
+    .topbar-left strong {
+        font-size: 12px;
+    }
+
+    .topbar-left small {
+        font-size: 9px;
+    }
+
+    .admin-profile strong {
+        font-size: 11px;
+        max-width: 90px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .admin-avatar {
+        flex-shrink: 0;
+        width: 34px;
+        height: 34px;
+        font-size: 15px;
+    }
+
+    .page-heading {
+        display: block;
+        margin-bottom: 18px;
+    }
+
+    .page-heading h1 {
+        font-size: 23px;
+    }
+
+    .page-heading p {
+        font-size: 12px;
+    }
+
+    .page-heading .admin-btn {
+        width: 100%;
+        margin-top: 15px;
+        min-height: 44px;
+    }
+
+    /* Bộ chọn ngày */
+
+    .date-toolbar {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        padding: 12px;
+    }
+
+    .date-toolbar form {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .date-toolbar input {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .date-toolbar .admin-btn {
+        min-height: 44px;
+        font-size: 12px;
+    }
+
+    .date-toolbar .admin-btn.primary {
+        grid-column: 1 / -1;
+    }
+
+    /* Các thẻ thống kê */
+
+    .admin-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .metric-card {
+        padding: 13px;
+        gap: 7px;
+        border-radius: 10px;
+    }
+
+    .metric-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 20px;
+    }
+
+    .metric-card > span {
+        font-size: 11px;
+    }
+
+    .metric-card > strong {
+        font-size: clamp(15px, 4.5vw, 21px);
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+
+    .metric-card > small {
+        font-size: 10px;
+    }
+
+    /* Các khối nội dung */
+
+    .admin-card {
+        padding: 14px;
+        border-radius: 12px;
+    }
+
+    .card-heading {
+        gap: 12px;
+    }
+
+    .card-heading h2 {
+        font-size: 17px;
+    }
+
+    .card-heading p {
+        font-size: 11px;
+    }
+
+    .admin-section {
+        margin-bottom: 20px;
+        scroll-margin-top: 85px;
+    }
+
+    /* Biểu đồ doanh thu */
+
+    .revenue-chart {
+        min-width: 390px;
+        gap: 7px;
+    }
+
+    .chart-track {
+        height: 125px;
+    }
+
+    .chart-value {
+        font-size: 9px;
+    }
+
+    .chart-date {
+        font-size: 10px;
+    }
+
+    .revenue-total strong {
+        font-size: 19px;
+    }
+
+    .unpaid-box strong {
+        font-size: 19px;
+    }
+
+    /* Lịch sân */
+
+    .admin-schedule .table-wrapper {
+        max-height: 440px;
+        overflow: auto;
+    }
+
+    .admin-schedule th,
+    .admin-schedule td {
+        padding: 12px 10px;
+        font-size: 12px;
+    }
+
+    .schedule-legend {
+        flex-wrap: wrap;
+    }
+
+    /* Giữ cố định cột thời gian khi cuộn ngang */
+
+    .admin-schedule td:first-child {
+        position: sticky;
+        left: 0;
+        z-index: 1;
+        background: #f8fafc;
+        box-shadow: 1px 0 #e2e8f0;
+    }
+
+    .admin-schedule th:first-child {
+        position: sticky;
+        top: 0;
+        left: 0;
+        z-index: 3;
+        background: var(--admin-navy);
+    }
+
+    /* Form đặt sân */
+
+    .admin-booking-layout {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .booking-guide {
+        padding: 20px;
+    }
+
+    .booking-guide img {
+        width: 70px;
+        height: 70px;
+    }
+
+    .admin-booking-form .grid {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+
+    .admin-body input,
+    .admin-body select,
+    .admin-body textarea {
+        font-size: 16px;
+        min-height: 44px;
+        max-width: 100%;
+    }
+
+    .admin-booking-form button {
+        min-height: 48px;
+    }
+
+    /* Tìm kiếm khách hàng */
+
+    .customer-filters {
+        grid-template-columns: 1fr;
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .customer-filters > div:first-child {
+        grid-column: auto;
+    }
+
+    .customer-table td {
+        padding: 12px;
+    }
+
+    .customer-table .table-actions button {
+        min-height: 44px;
+    }
+
+    /* Cài đặt sân */
+
+    .admin-court-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .court-setting-card {
+        padding: 0;
+    }
+
+    .setting-court-image {
+        height: 200px;
+    }
+
+    .setting-court-content {
+        padding: 18px;
+    }
+
+    .setting-court-content button {
+        min-height: 44px;
+    }
+
+    .admin-footer {
+        padding: 20px 12px;
+        font-size: 11px;
+    }
+}
+
+/* ===== ĐIỆN THOẠI RẤT NHỎ ===== */
+
+@media screen and (max-width: 360px) {
+
+    .admin-content {
+        padding: 9px;
+    }
+
+    .metric-card {
+        padding: 10px;
+    }
+
+    .metric-card > strong {
+        font-size: 15px;
+    }
+
+    .admin-profile > div:last-child {
+        display: none;
+    }
+}

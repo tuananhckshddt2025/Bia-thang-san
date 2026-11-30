@@ -190,3 +190,1228 @@ footer {
         padding: 22px;
     }
 }
+
+
+/* =========================================
+   BIA THANG SAN - GIAO DIEN VERSION 2.0
+========================================= */
+
+:root {
+    --navy: #061d30;
+    --navy-light: #10334c;
+    --gold: #f5be39;
+    --gold-hover: #ffd66c;
+    --green: #15803d;
+    --text: #172c3c;
+    --muted: #64748b;
+    --background: #f4f7fa;
+    --white: #ffffff;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Be Vietnam Pro', Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+/* ================= HEADER ================= */
+
+.navbar {
+    background: var(--navy);
+    padding: 14px 5%;
+    border-bottom: 3px solid var(--gold);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.brand-logo {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    border-radius: 50%;
+    background: var(--white);
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.4;
+}
+
+.brand-text strong {
+    color: var(--white);
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.brand-text span {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.nav-links a {
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+.logout-btn {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.4);
+    font-size: 14px;
+}
+
+/* ================= CONTAINER ================= */
+
+.container {
+    max-width: 1320px;
+    width: 100%;
+    margin: 32px auto;
+    padding: 0 24px;
+}
+
+/* ================= BUTTONS ================= */
+
+.btn {
+    padding: 13px 23px;
+    border-radius: 9px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-gold,
+.nav-links .btn-gold {
+    background: var(--gold);
+    color: var(--navy);
+    font-weight: 700;
+}
+
+.btn-gold:hover,
+.nav-links .btn-gold:hover {
+    background: var(--gold-hover);
+    color: var(--navy);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.7);
+}
+
+.btn-outline:hover {
+    background: rgba(255,255,255,0.12);
+}
+
+/* ================= HERO BANNER ================= */
+
+.hero {
+    min-height: 460px;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(6,29,48,0.96) 0%,
+            rgba(6,29,48,0.75) 45%,
+            rgba(6,29,48,0.15) 100%
+        ),
+        url('../images/banner.jpg');
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    align-items: center;
+
+    padding: 65px 55px;
+    border-radius: 22px;
+    color: var(--white);
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(6,29,48,0.15);
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.eyebrow {
+    display: inline-block;
+    color: #997017;
+    font-size: 12px;
+    letter-spacing: 2.5px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.hero .eyebrow {
+    color: var(--gold);
+}
+
+.hero h1 {
+    font-size: clamp(32px, 4vw, 55px);
+    line-height: 1.25;
+    letter-spacing: -1px;
+    font-weight: 800;
+    margin: 15px 0 22px;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero p {
+    color: #dbe6ed;
+    font-size: 16px;
+    max-width: 540px;
+    margin-bottom: 28px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+/* ================= STATS BAR ================= */
+
+.stats-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 24px 15px;
+    background: var(--white);
+    border-radius: 15px;
+    border: 1px solid #e4eaf0;
+    box-shadow: 0 8px 24px rgba(6,29,48,0.05);
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 10px;
+}
+
+.stat-item:not(:last-child) {
+    border-right: 1px solid #e2e8f0;
+}
+
+.stat-item strong {
+    color: var(--navy);
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.stat-item span {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+/* ================= SECTION ================= */
+
+.section-block {
+    margin-top: 55px;
+    scroll-margin-top: 125px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    font-size: clamp(23px, 3vw, 32px);
+    font-weight: 800;
+    color: var(--navy);
+    margin: 4px 0 10px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    margin-top: 0;
+}
+
+/* ================= COURT CARDS ================= */
+
+.courts-grid {
+    gap: 24px;
+}
+
+.court-card {
+    background: var(--white);
+    border-radius: 17px;
+    overflow: hidden;
+    border: 1px solid #e3e9ef;
+    box-shadow: 0 7px 22px rgba(6,29,48,0.07);
+    transition: transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.court-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 17px 35px rgba(6,29,48,0.15);
+}
+
+.court-image {
+    height: 230px;
+    position: relative;
+    overflow: hidden;
+    background: #dce8e0;
+}
+
+.court-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.court-card:hover .court-image img {
+    transform: scale(1.07);
+}
+
+.sport-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    padding: 6px 12px;
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 800;
+    border-radius: 6px;
+}
+
+.court-number {
+    position: absolute;
+    bottom: 14px;
+    right: 14px;
+    background: rgba(6,29,48,0.85);
+    color: var(--white);
+    font-size: 11px;
+    padding: 6px 12px;
+    border-radius: 5px;
+}
+
+.court-content {
+    padding: 24px;
+}
+
+.court-content h3 {
+    font-size: 22px;
+    color: var(--navy);
+    margin: 0 0 8px;
+}
+
+.court-description {
+    color: var(--muted);
+    font-size: 14px;
+    min-height: 50px;
+}
+
+.court-price {
+    padding: 16px 0;
+    margin: 10px 0;
+    border-top: 1px solid #edf0f5;
+}
+
+.court-price strong {
+    color: var(--green);
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.court-price span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.court-book-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    background: var(--navy);
+    color: var(--white);
+}
+
+.court-book-btn:hover {
+    background: var(--gold);
+    color: var(--navy);
+}
+
+/* ================= SCHEDULE ================= */
+
+.card {
+    border-radius: 16px;
+    border: 1px solid #e3e9ef;
+    box-shadow: 0 5px 20px rgba(6,29,48,0.04);
+}
+
+.schedule-card {
+    padding: 26px;
+}
+
+.date-filter {
+    max-width: 340px;
+    margin-bottom: 20px;
+}
+
+.schedule-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0;
+}
+
+.legend {
+    padding: 6px 13px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.legend.free {
+    background: #f0fdf4;
+    color: #166534;
+}
+
+.legend.pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.legend.confirmed {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.legend.blocked {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.schedule-card .table-wrapper {
+    max-height: 500px;
+    overflow: auto;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+}
+
+.schedule-card th {
+    background: var(--navy);
+    color: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+th, td {
+    padding: 13px;
+    font-size: 13px;
+}
+
+.slot-confirmed {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.slot-cancelled {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+/* ================= BOOKING ================= */
+
+.booking-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 26px;
+    align-items: start;
+}
+
+.booking-info {
+    background: linear-gradient(
+        140deg,
+        var(--navy),
+        var(--navy-light)
+    );
+    color: var(--white);
+    padding: 35px;
+    border-radius: 18px;
+}
+
+.booking-info img {
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+    object-fit: contain;
+    background: var(--white);
+}
+
+.booking-info h2 {
+    color: var(--gold);
+    font-size: 26px;
+}
+
+.booking-info p {
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+.booking-step {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 22px 0;
+    font-size: 14px;
+}
+
+.booking-step span {
+    display: flex;
+    width: 37px;
+    height: 37px;
+    align-items: center;
+    justify-content: center;
+    background: var(--gold);
+    color: var(--navy);
+    border-radius: 50%;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.booking-card {
+    padding: 30px;
+}
+
+.booking-card h2 {
+    color: var(--navy);
+    margin-top: 0;
+}
+
+.booking-card .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+input, select, textarea {
+    border: 1px solid #d6dfe7;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: #f8fafc;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #b98a1c;
+    box-shadow: 0 0 0 3px rgba(245,190,57,0.20);
+}
+
+.booking-card button[type="submit"] {
+    width: 100%;
+    padding: 15px;
+    font-weight: 800;
+    color: var(--navy);
+    background: var(--gold);
+}
+
+.booking-card button[type="submit"]:hover {
+    background: var(--gold-hover);
+}
+
+.booking-card .price {
+    background: #eef8f1;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+/* ================= IMAGE CREDITS ================= */
+
+.image-credits {
+    margin: 30px 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.image-credits a {
+    color: var(--navy);
+}
+
+/* ================= FOOTER ================= */
+
+.site-footer {
+    background: var(--navy);
+    color: #cbd5e1;
+    text-align: center;
+    padding: 45px 20px;
+    margin-top: 55px;
+    border-top: 3px solid var(--gold);
+}
+
+.footer-logo {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    border-radius: 50%;
+    background: var(--white);
+}
+
+.site-footer h2 {
+    color: var(--gold);
+    font-size: 23px;
+    margin-bottom: 5px;
+}
+
+.site-footer p {
+    margin: 5px 0;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin: 25px 0;
+}
+
+.footer-links a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.footer-links a:hover {
+    color: var(--gold);
+}
+
+.site-footer hr {
+    border: 0;
+    border-top: 1px solid #284253;
+    max-width: 1000px;
+    margin: 25px auto;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1000px) {
+
+    .navbar {
+        position: relative;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .hero {
+        min-height: 400px;
+        padding: 40px;
+    }
+
+    .court-image {
+        height: 190px;
+    }
+
+    .court-content {
+        padding: 18px;
+    }
+
+    .booking-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .container {
+        padding: 0 14px;
+        margin-top: 18px;
+    }
+
+    .navbar {
+        padding: 12px 15px;
+        justify-content: center;
+    }
+
+    .brand-logo {
+        width: 50px;
+        height: 50px;
+    }
+
+    .brand-text strong {
+        font-size: 18px;
+    }
+
+    .nav-links {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 360px;
+        padding: 28px 22px;
+        border-radius: 14px;
+    }
+
+    .hero h1 {
+        font-size: 31px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .stats-bar {
+        padding: 12px 4px;
+    }
+
+    .stat-item {
+        padding: 7px;
+    }
+
+    .stat-item strong {
+        font-size: 15px;
+    }
+
+    .stat-item span {
+        font-size: 10px;
+    }
+
+    .courts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .court-image {
+        height: 235px;
+    }
+
+    .section-block {
+        margin-top: 36px;
+        scroll-margin-top: 20px;
+    }
+
+    .schedule-card,
+    .booking-card,
+    .booking-info {
+        padding: 20px;
+    }
+
+    th, td {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .booking-card .grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ==========================================
+   BIA THANG SAN - RESPONSIVE WEBSITE 4.0
+========================================== */
+
+/* ===== CẤU HÌNH CHUNG ===== */
+
+img {
+    max-width: 100%;
+}
+
+button, a, input, select, textarea {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-menu-toggle {
+    display: none;
+}
+
+.courts-grid > *,
+.booking-layout > *,
+.stats-bar > * {
+    min-width: 0;
+}
+
+/* ===== MÁY TÍNH BẢNG NẰM NGANG ===== */
+
+@media screen and (max-width: 1100px) {
+
+    .navbar {
+        position: relative;
+        padding: 12px 20px;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .brand {
+        min-width: 0;
+    }
+
+    .brand-logo {
+        width: 55px;
+        height: 55px;
+        flex-shrink: 0;
+    }
+
+    .brand-text strong {
+        font-size: 19px;
+    }
+
+    .brand-text span {
+        font-size: 10px;
+    }
+
+    /* Nút Hamburger */
+
+    .mobile-menu-toggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+
+        width: 44px;
+        height: 44px;
+
+        padding: 8px;
+        background: transparent;
+        border: 1px solid #466174;
+        border-radius: 8px;
+        flex-shrink: 0;
+    }
+
+    .mobile-menu-toggle:hover {
+        background: #15374e;
+    }
+
+    .mobile-menu-toggle span {
+        display: block;
+        width: 23px;
+        height: 2px;
+        border-radius: 3px;
+        background: #ffffff;
+        transition: transform 0.2s, opacity 0.2s;
+    }
+
+    /* Chuyển Hamburger thành dấu X */
+
+    .mobile-menu-toggle.is-active span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    .mobile-menu-toggle.is-active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .mobile-menu-toggle.is-active span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Menu mặc định được ẩn */
+
+    .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 5px;
+        padding: 15px 0 5px;
+        border-top: 1px solid #284253;
+    }
+
+    .nav-links.is-open {
+        display: flex;
+    }
+
+    .nav-links a {
+        display: block;
+        font-size: 14px;
+        padding: 12px 14px;
+        border-radius: 7px;
+    }
+
+    .nav-links a:not(.btn-gold):hover {
+        background: #15374e;
+    }
+
+    .nav-links form,
+    .nav-links .logout-btn {
+        width: 100%;
+    }
+
+    .nav-links .btn-gold {
+        text-align: center;
+        margin-top: 8px;
+    }
+
+    /* Nội dung */
+
+    .container {
+        width: 100%;
+        padding: 0 20px;
+        margin: 22px auto;
+    }
+
+    .hero {
+        min-height: 380px;
+        padding: 35px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .courts-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .court-image {
+        height: 230px;
+    }
+
+    .booking-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== MÁY TÍNH BẢNG NẰM DỌC ===== */
+
+@media screen and (max-width: 900px) {
+
+    .hero {
+        min-height: 340px;
+        padding: 30px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .section-block {
+        margin-top: 40px;
+    }
+
+    .stat-item strong {
+        font-size: 22px;
+    }
+
+    .court-content {
+        padding: 20px;
+    }
+
+    .court-price strong {
+        font-size: 23px;
+    }
+
+    .booking-card {
+        padding: 25px;
+    }
+}
+
+/* ===== ĐIỆN THOẠI ===== */
+
+@media screen and (max-width: 600px) {
+
+    body {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .navbar {
+        padding: 10px 12px;
+    }
+
+    .brand {
+        gap: 9px;
+    }
+
+    .brand-logo {
+        width: 45px;
+        height: 45px;
+    }
+
+    .brand-text strong {
+        font-size: 16px;
+        letter-spacing: 0;
+    }
+
+    .brand-text span {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .container {
+        padding: 0 12px;
+        margin: 14px auto;
+    }
+
+    /* Banner */
+
+    .hero {
+        min-height: 330px;
+        padding: 25px 20px;
+        border-radius: 14px;
+
+        background-image:
+            linear-gradient(
+                90deg,
+                rgba(6, 29, 48, 0.94),
+                rgba(6, 29, 48, 0.55)
+            ),
+            url('../images/banner.jpg');
+
+        background-position: center;
+        background-size: cover;
+    }
+
+    .hero h1 {
+        font-size: clamp(25px, 7vw, 34px);
+        line-height: 1.3;
+    }
+
+    .hero p {
+        font-size: 13px;
+    }
+
+    .hero .eyebrow {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+    }
+
+    .hero-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .hero-actions a {
+        width: 100%;
+        text-align: center;
+    }
+
+    /* Thông tin hoạt động */
+
+    .stats-bar {
+        padding: 12px 3px;
+        gap: 2px;
+    }
+
+    .stat-item {
+        padding: 6px 3px;
+    }
+
+    .stat-item strong {
+        font-size: clamp(12px, 4vw, 17px);
+    }
+
+    .stat-item span {
+        font-size: 10px;
+    }
+
+    /* Tiêu đề */
+
+    .section-heading {
+        margin-bottom: 20px;
+    }
+
+    .section-heading h2 {
+        font-size: 23px;
+        line-height: 1.4;
+    }
+
+    .section-heading p {
+        font-size: 13px;
+    }
+
+    .section-block {
+        margin-top: 35px;
+    }
+
+    /* Danh sách sân: 1 cột */
+
+    .courts-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .court-image {
+        height: auto;
+        aspect-ratio: 16 / 10;
+    }
+
+    .court-content {
+        padding: 20px;
+    }
+
+    .court-content h3 {
+        font-size: 21px;
+    }
+
+    .court-description {
+        min-height: 0;
+        font-size: 13px;
+    }
+
+    .court-book-btn {
+        min-height: 46px;
+    }
+
+    /* Lịch sân */
+
+    .schedule-card {
+        padding: 12px;
+    }
+
+    .date-filter {
+        max-width: none;
+    }
+
+    .schedule-card .table-wrapper {
+        width: 100%;
+        max-height: 460px;
+        overflow: auto;
+    }
+
+    .schedule-card table {
+        min-width: 520px;
+    }
+
+    .schedule-card th,
+    .schedule-card td {
+        padding: 11px 9px;
+        font-size: 11px;
+    }
+
+    .schedule-legend {
+        gap: 6px;
+    }
+
+    .legend {
+        font-size: 10px;
+        padding: 5px 8px;
+    }
+
+    /* Form đặt sân */
+
+    .booking-layout {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .booking-info,
+    .booking-card {
+        padding: 20px;
+    }
+
+    .booking-info img {
+        width: 80px;
+        height: 80px;
+    }
+
+    .booking-card .grid {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+
+    input, select, textarea {
+        width: 100%;
+        min-width: 0;
+        font-size: 16px;
+        padding: 12px;
+        min-height: 45px;
+    }
+
+    .booking-card button[type="submit"] {
+        min-height: 48px;
+        font-size: 15px;
+    }
+
+    .site-footer {
+        padding: 30px 15px;
+        margin-top: 35px;
+    }
+
+    .footer-logo {
+        width: 75px;
+        height: 75px;
+    }
+
+    .footer-links {
+        gap: 15px;
+    }
+}
+
+/* ===== ĐIỆN THOẠI MÀN HÌNH NHỎ ===== */
+
+@media screen and (max-width: 360px) {
+
+    .brand-text strong {
+        font-size: 14px;
+    }
+
+    .brand-logo {
+        width: 40px;
+        height: 40px;
+    }
+
+    .hero {
+        padding: 22px 15px;
+    }
+
+    .hero h1 {
+        font-size: 24px;
+    }
+}
+
+/* ===== THIẾT BỊ CẢM ỨNG ===== */
+
+@media (hover: none) {
+
+    .court-card:hover {
+        transform: none;
+    }
+
+    .court-card:hover .court-image img {
+        transform: none;
+    }
+
+    .btn:hover {
+        transform: none;
+    }
+}
